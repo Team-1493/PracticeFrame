@@ -42,7 +42,7 @@ public class driveToFixedTag2D extends Command {
     private final Camera camera;
     // state 0 - no goal pose calculated yet, state 1 = goal pose has been calculated
     int state = 0;
-    int tagID = 25;
+    int tagID = 20;
     PhotonTrackedTarget target;
     double targetAngle;
     Pose2d robotPose2d;
@@ -75,7 +75,7 @@ public class driveToFixedTag2D extends Command {
   public void initialize() {
     state=0;
     robotPose2d=sd.getState().Pose;
-    tagID = (int)SmartDashboard.getNumber("DriveToTag ID", 26);
+    tagID = (int)SmartDashboard.getNumber("DriveToTag ID", 20);
 
     
     updateControllers();

@@ -2,6 +2,7 @@ package frc.robot.subsystems;
 import java.util.List;
 
 import org.photonvision.PhotonCamera;
+import org.photonvision.PhotonPoseEstimator;
 import org.photonvision.estimation.TargetModel;
 import org.photonvision.simulation.PhotonCameraSim;
 import org.photonvision.simulation.SimCameraProperties;
@@ -50,7 +51,7 @@ public class Camera extends SubsystemBase {
 
     public Camera(CommandSwerveDrivetrain m_drivetrain) {
         drivetrain = m_drivetrain;
-        cam = new PhotonCamera("cam0");
+        cam = new PhotonCamera("OV9782_2");
 
         // Sample simulation camera poperties. Match to the real cam when possible
         // Resolution and Field of View
@@ -126,9 +127,9 @@ public class Camera extends SubsystemBase {
             printTarget(returnTarget);
             return null;
         }
-        
         timestamp = result.getTimestampSeconds();
         numberOfTargets = result.getTargets().size();
+        PhotonPoseEstimator pe = new PhotonPoseEstimator(kTagLayout, ROBOT_TO_CAMERA);
 
         List<PhotonTrackedTarget> targets = result.getTargets();
         
@@ -171,6 +172,7 @@ public class Camera extends SubsystemBase {
                     break;
             }
         }
+        printTarget(returnTarget);
         return returnTarget;
     }
 
@@ -226,6 +228,11 @@ public class Camera extends SubsystemBase {
     }
 
 
+    @Override
+    public void periodic() {
+//        getTarget(targetType.BEST );
 
 
+
+    }
 }
