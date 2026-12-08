@@ -183,12 +183,20 @@ public class Camera extends SubsystemBase {
             SmartDashboard.putNumber("Target Yaw", target.yaw);
             SmartDashboard.putNumber("Target Area", target.getArea());  
             SmartDashboard.putNumber("Target Pose Ambiguity", target.getPoseAmbiguity());
+            SmartDashboard.putNumber("Target CamToTarget X", target.getBestCameraToTarget().getX());
+            SmartDashboard.putNumber("Target CamToTarget Y", target.getBestCameraToTarget().getY());
+            SmartDashboard.putNumber("Target CamToTarget Rot", target.getBestCameraToTarget().getRotation().getZ());
+            
         } else {
             SmartDashboard.putNumber("Target ID", -1);
             SmartDashboard.putNumber("Target Pitch", 999);
             SmartDashboard.putNumber("Target Yaw", 999);
             SmartDashboard.putNumber("Target Area", 999);
             SmartDashboard.putNumber("Target Pose Ambiguity", 999);  
+            SmartDashboard.putNumber("Target CamToTarget X", 999);
+            SmartDashboard.putNumber("Target CamToTarget Y", 999);
+            SmartDashboard.putNumber("Target CamToTarget Rot", 999);
+                        
         }
 
     }
